@@ -8,7 +8,7 @@ Pure standard library, deterministic: the same line every run.
 import os
 from pathlib import Path
 
-LINE = "small refactor: renamed one variable, 214 files took it personally"
+LINE = "small refactor: renamed one variable; 214 files are in therapy now"
 
 
 def main() -> None:
@@ -16,6 +16,8 @@ def main() -> None:
     # rather than submitting a line the scorer would refuse.
     if not 1 <= len(LINE) <= 140:
         raise ValueError(f"line is {len(LINE)} chars, must be 1-140")
+    if "\n" in LINE or "\r" in LINE:
+        raise ValueError("entry must be a single line")
     output = Path(
         os.environ.get("ENTRY_OUTPUT")
         or os.environ.get("MAKEFUN_OUTPUT")
